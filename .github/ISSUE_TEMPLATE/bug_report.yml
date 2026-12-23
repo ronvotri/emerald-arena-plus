@@ -1,0 +1,30 @@
+name: Báo lỗi
+description: Game treo, chữ sai, chiêu không chạy…
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Cảm ơn bạn đã chơi thử! Xin **đừng đính kèm ROM**.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Loại lỗi
+      options: [Game treo hoặc màn hình đen, Chữ bị cắt hoặc sai hiển thị, Câu dịch chưa ổn, Chiêu hoặc trận đấu, Khác]
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: Phiên bản, placeholder: "Ví dụ: QA9"}
+    validations: {required: true}
+  - type: input
+    id: emulator
+    attributes: {label: Giả lập, placeholder: "Ví dụ: mGBA 0.10.5 trên Windows"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra
+      description: Đang ở đâu, làm gì thì gặp lỗi. Nếu là lỗi trận đấu, ghi thêm Pokémon, đồ đang cầm, 4 chiêu và đối thủ.
+    validations: {required: true}
+  - type: textarea
+    id: shots
+    attributes: {label: Ảnh chụp màn hình, description: Kéo thả ảnh vào đây.}

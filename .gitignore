@@ -1,0 +1,10 @@
+# Never commit ROMs, saves or built patches.
+*.gba
+*.sav
+*.ss
+*.ss[0-9]
+*.bps
+*.zip
+/build/
+__pycache__/
+*.pyc

@@ -1,0 +1,46 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools/tests -p 'test_*.py'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils-arm-none-eabi libpng-dev python3-pil libmgba-dev
+      - name: Prepare pinned sources
+        run: bash tools/setup_workspace.sh build/workspace
+      - name: Build
+        run: ARENA_PLUS=1 JOBS=4 bash tools/build_vietnamese_rom.sh build/workspace
+      - name: Every translation was applied
+        run: |
+          python3 - <<'PY'
+          import json
+          r = json.load(open("build/report/apply.json", encoding="utf-8"))
+          for key in ("skipped", "keys_not_found_in_source", "manifest_key_conflicts", "fixed_windows_with_too_many_lines"):
+              assert not r[key], (key, r[key])
+          PY
+      - name: Play the first battle and every added move
+        run: |
+          gcc -O2 -DUSE_PNG -o build/gba_runner tools/qa/gba_runner.c -lmgba -lpng
+          common=(--rom build/workspace/pokeemerald.gba --elf build/workspace/pokeemerald.elf --runner build/gba_runner)
+          python3 tools/qa/verify_first_battle.py "${common[@]}" --workdir build/qa
+          python3 tools/qa/verify_arena_moves.py "${common[@]}" --state build/qa/before_battle.ss \
+            --source build/workspace --workdir build/qa/moves
