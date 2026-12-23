@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emerald Arena Plus – Vá game tiếng Việt</title>
+<meta name="description" content="Thả ROM Pokémon Emerald gốc của bạn, nhận bản Arena tiếng Việt. ROM không rời khỏi máy bạn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2316845b' d='M4 0l3 2v4L4 8 1 6V2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Emerald Arena Plus <span>Việt hóa</span></h1>
+    <p>Pokémon Emerald đánh theo thời gian thực, toàn bộ chữ tiếng Việt. Thả ROM gốc của bạn vào đây để nhận bản đã vá.</p>
+  </header>
+
+  <section class="patcher" aria-labelledby="patch-title">
+    <h2 id="patch-title">Vá game <span id="version"></span></h2>
+    <label id="drop" for="file">
+      <input id="file" type="file">
+      <strong>Chọn hoặc thả ROM Pokémon Emerald vào đây</strong>
+      <span>Bản USA/Europe gốc, file .gba hoặc .zip</span>
+    </label>
+    <div id="status" role="status" aria-live="polite" hidden>
+      <p id="message"></p>
+      <p id="detail"></p>
+      <progress id="bar" max="100" hidden></progress>
+      <a id="save" class="button" hidden>Tải game về</a>
+      <button id="again" type="button" hidden>Chọn file khác</button>
+    </div>
+    <p class="privacy">ROM được xử lý ngay trong trình duyệt và không gửi đi đâu. Trang này không cung cấp ROM.</p>
+  </section>
+
+  <section class="shots" aria-label="Ảnh trong game">
+    <img src="images/aim.png" width="240" height="160" alt="Ngắm ném bóng vào Zigzagoon trong đấu trường">
+    <img src="images/mom.png" width="240" height="160" alt="Mẹ nói chuyện bằng tiếng Việt trước nhà">
+    <img src="images/ice-beam.png" width="240" height="160" alt="Torchic dùng Ice Beam trong đấu trường">
+  </section>
+
+  <section class="help">
+    <h2>Sau khi tải về</h2>
+    <p>Mở file bằng <a href="https://mgba.io/downloads.html">mGBA</a> trên máy tính. Trên điện thoại, dùng một giả lập GBA có hỗ trợ ROM 32 MB.</p>
+    <p>Đang chơi bản cũ? Đổi tên file save <code>.sav</code> cho trùng tên game mới rồi để chung thư mục.</p>
+    <table>
+      <caption>Phím trong đấu trường</caption>
+      <tr><th scope="row">Phím hướng</th><td>Di chuyển</td></tr>
+      <tr><th scope="row">A</th><td>Đánh</td></tr>
+      <tr><th scope="row">B + hướng</th><td>Né</td></tr>
+      <tr><th scope="row">L hoặc R</th><td>Đổi chiêu</td></tr>
+      <tr><th scope="row">Giữ L + R rồi thả</th><td>Ném bóng</td></tr>
+      <tr><th scope="row">START</th><td>Pokémon, túi, chiêu</td></tr>
+    </table>
+    <h2>Trang báo sai ROM?</h2>
+    <p>Bản vá chỉ khớp với Pokémon Emerald (USA/Europe) chưa chỉnh sửa. Bản tiếng Nhật, Ruby, Sapphire, bản hack hay bản đã Việt hóa đều không dùng được. Mã SHA-1 đúng là <code id="sha">f3ae088181bf583e55daf962a92bb46f4f1d07b7</code>.</p>
+  </section>
+
+  <footer>
+    <p>Bản thử nghiệm, có thể còn lỗi. <a href="https://github.com/ronvotri/emerald-arena-plus/issues/new/choose">Báo lỗi</a> · <a href="https://github.com/ronvotri/emerald-arena-plus/blob/main/CHANGELOG.md">Có gì mới</a> · <a href="https://github.com/ronvotri/emerald-arena-plus">Mã nguồn</a></p>
+    <p>Việt hóa và mở rộng: Votri Valley. Dựa trên <a href="https://github.com/GBurgardt/pokemon-emerald-arena">Emerald Arena</a> của German Burgardt. <a href="https://github.com/ronvotri/emerald-arena-plus/blob/main/CREDITS.md">Ghi công đầy đủ</a>.</p>
+    <p>Dự án cộng đồng phi lợi nhuận, không chính thức. Pokémon thuộc về Nintendo, Game Freak, Creatures và The Pokémon Company.</p>
+  </footer>
+</main>
+<script src="patcher.js"></script>
+</body>
+</html>
