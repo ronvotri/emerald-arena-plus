@@ -1,7 +1,7 @@
 name: Publish patcher page
 
-# https://ronvotri.github.io/emerald-arena-plus/ always serves the newest
-# published release's patch. Needs Settings > Pages > Source: GitHub Actions.
+# https://ronvotri.github.io/emerald-arena-plus/ (and en/, untranslated) always
+# serve the newest published release's patches. Needs Settings > Pages > Source: GitHub Actions.
 
 on:
   release:
@@ -33,9 +33,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq 'map(select((.draft | not) and any(.assets[]; .name | endswith("-patch.zip")))) | max_by(.published_at) | .tag_name')
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq 'map(select((.draft | not) and any(.assets[]; .name | test("VietHoa.*-patch.zip$")))) | max_by(.published_at) | .tag_name')
           gh release download "$tag" --pattern '*-patch.zip' --dir package
-          python3 site/build.py package/*-patch.zip _site
+          python3 site/build.py package _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deploy

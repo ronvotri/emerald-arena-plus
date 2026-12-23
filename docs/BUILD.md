@@ -20,6 +20,8 @@ ARENA_PLUS=1 bash tools/build_vietnamese_rom.sh build/workspace
 
 ROM nằm ở `build/workspace/pokeemerald.gba`. Bước đầu tải đúng phiên bản đã ghim của pokeemerald, agbcc và Emerald Arena 0.13.0. Muốn build lại sau khi sửa bản dịch thì đưa thư mục về trạng thái gốc trước: `git -C build/workspace checkout -- .`
 
+Thêm `GAME_LANG=en` để build bản tiếng Anh không dịch.
+
 Bỏ `ARENA_PLUS=1` nếu chỉ muốn Việt hóa, không thêm chiêu.
 
 ## Tạo bản vá
@@ -40,9 +42,11 @@ python3 tools/qa/verify_arena_moves.py --rom build/workspace/pokeemerald.gba \
 python3 tools/qa/verify_ball_throw.py --rom build/workspace/pokeemerald.gba \
   --elf build/workspace/pokeemerald.elf --runner build/gba_runner \
   --state build/qa/before_battle.ss --source build/workspace --workdir build/qa/ball
+python3 tools/qa/verify_small_text.py --rom build/workspace/pokeemerald.gba \
+  --elf build/workspace/pokeemerald.elf --runner build/gba_runner --qa build/qa --workdir build/qa/text
 ```
 
-Bài đầu tự chơi từ game mới tới phòng thí nghiệm của Birch. Bài thứ hai cho cả hai bên dùng thử từng chiêu mới. Bài thứ ba thử ném trúng, ném trượt, bóng bị thoát, và gặp shiny.
+Bài đầu tự chơi từ game mới tới phòng thí nghiệm của Birch. Bài thứ hai cho cả hai bên dùng thử từng chiêu mới. Bài thứ ba thử ném trúng, ném trượt, bóng bị thoát, và gặp shiny. Bài cuối kiểm tra chữ nhỏ trong arena và bảng EXP. Với bản tiếng Anh, thêm `--language en` cho bài đầu.
 
 ## Cấu trúc
 

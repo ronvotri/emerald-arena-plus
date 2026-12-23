@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emerald Arena Plus – Patch your game (English)</title>
+<meta name="description" content="Drop your own Pokémon Emerald ROM and save Emerald Arena Plus in English. The ROM never leaves your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2316845b' d='M4 0l3 2v4L4 8 1 6V2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Emerald Arena Plus <span>Votri Valley</span></h1>
+    <p>Pokémon Emerald with real-time battles, in the original English. Drop your own ROM here to get the patched game.</p>
+    <p class="other">Muốn chơi bản tiếng Việt? <a href="../" lang="vi">Mở trang bản Việt hóa</a>.</p>
+  </header>
+
+  <section class="patcher" aria-labelledby="patch-title">
+    <h2 id="patch-title">Patch the game <span id="version"></span></h2>
+    <label id="drop" for="file">
+      <input id="file" type="file">
+      <strong>Choose or drop your Pokémon Emerald ROM</strong>
+      <span>Unmodified USA/Europe version, .gba or .zip</span>
+    </label>
+    <div id="status" role="status" aria-live="polite" hidden>
+      <p id="message"></p>
+      <p id="detail"></p>
+      <progress id="bar" max="100" hidden></progress>
+      <a id="save" class="button" hidden>Save the game</a>
+      <button id="again" type="button" hidden>Choose another file</button>
+    </div>
+    <p class="privacy">Your ROM is processed in this browser and is not sent anywhere. This page does not provide ROMs.</p>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <img src="../images/double-kick.png" width="240" height="160" alt="Torchic using Double Kick in the arena">
+    <img src="../images/shiny-en.png" width="240" height="160" alt="A shiny Zigzagoon sparkling in the arena">
+    <img src="../images/ice-beam.png" width="240" height="160" alt="Torchic using Ice Beam in the arena">
+  </section>
+
+  <section class="help">
+    <h2>After saving</h2>
+    <p>Open the file with <a href="https://mgba.io/downloads.html">mGBA</a> on a computer. On a phone, use a GBA emulator that supports 32 MB ROMs.</p>
+    <p>For a new version, save it over the old game. The file name never changes, so your save keeps working.</p>
+    <table>
+      <caption>Arena controls</caption>
+      <tr><th scope="row">D-pad</th><td>Move</td></tr>
+      <tr><th scope="row">A</th><td>Attack</td></tr>
+      <tr><th scope="row">B + direction</th><td>Dodge</td></tr>
+      <tr><th scope="row">L or R</th><td>Change move</td></tr>
+      <tr><th scope="row">Hold L + R, then release</th><td>Throw a ball</td></tr>
+      <tr><th scope="row">START</th><td>Pokémon, bag, moves</td></tr>
+    </table>
+    <h2>Is your ROM rejected?</h2>
+    <p>The patch only fits an unmodified Pokémon Emerald (USA/Europe). Japanese versions, Ruby, Sapphire and already patched ROMs do not work. The right SHA-1 is <code id="sha">f3ae088181bf583e55daf962a92bb46f4f1d07b7</code>.</p>
+  </section>
+
+  <footer>
+    <p>Test release, bugs are likely. <a href="https://github.com/ronvotri/emerald-arena-plus/issues/new/choose">Report a bug</a> · <a href="https://github.com/ronvotri/emerald-arena-plus">Source</a></p>
+    <p>Extended by Votri Valley. Based on <a href="https://github.com/GBurgardt/pokemon-emerald-arena">Emerald Arena</a> by German Burgardt. <a href="https://github.com/ronvotri/emerald-arena-plus/blob/main/CREDITS.md">Full credits</a>.</p>
+    <p>Unofficial, non-profit fan project. Pokémon belongs to Nintendo, Game Freak, Creatures and The Pokémon Company.</p>
+  </footer>
+</main>
+<script src="../patcher.js"></script>
+</body>
+</html>

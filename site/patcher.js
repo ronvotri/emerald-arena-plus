@@ -1,6 +1,59 @@
 "use strict";
 // Applies the published BPS patch to the visitor's own ROM, entirely in the page.
 
+// The page's language picks the messages; anything missing here stays Vietnamese.
+const ENGLISH = {
+  "File .zip bị hỏng.":
+    "This .zip file is damaged.",
+  "Hãy giải nén rồi thả file .gba vào.":
+    "Unzip it and drop the .gba file here.",
+  "Không tìm thấy file .gba trong file .zip này.":
+    "There is no .gba file in this .zip.",
+  "Đây không phải ROM Game Boy Advance.":
+    "This is not a Game Boy Advance ROM.",
+  "Hãy chọn file .gba, hoặc file .zip chứa nó.":
+    "Choose a .gba file, or a .zip that holds one.",
+  "ROM Emerald này đã được vá rồi.":
+    "This Emerald ROM is already patched.",
+  "Cần bản gốc chưa chỉnh sửa, dung lượng 16 MB. Đừng vá chồng lên bản cũ.":
+    "Use the unmodified 16 MB original, not an older patched game.",
+  "ROM Emerald này đã bị chỉnh sửa hoặc bị lỗi.":
+    "This Emerald ROM is modified or damaged.",
+  "Cần bản USA/Europe gốc, chưa vá, chưa Việt hóa.":
+    "Use an unmodified USA/Europe version.",
+  "Đây là Pokémon Emerald của vùng khác.":
+    "This is Pokémon Emerald from another region.",
+  "Bản vá chỉ dùng cho bản USA/Europe tiếng Anh.":
+    "The patch only fits the English USA/Europe version.",
+  "Đây không phải Pokémon Emerald.":
+    "This is not Pokémon Emerald.",
+  "Đang đọc file…":
+    "Reading the file…",
+  "File này quá lớn để là ROM GBA.":
+    "This file is too large to be a GBA ROM.",
+  "Không tải được bản vá.":
+    "The patch could not be downloaded.",
+  "Kiểm tra mạng rồi tải lại trang.":
+    "Check your connection and reload the page.",
+  "Kiểm tra mạng rồi chọn lại file.":
+    "Check your connection and choose the file again.",
+  "ROM đúng rồi. Đang tải bản vá…":
+    "The ROM is right. Downloading the patch…",
+  "Đang vá…":
+    "Patching…",
+  "Vá không thành công.":
+    "Patching failed.",
+  "Hãy tải lại trang và thử lần nữa, hoặc báo lỗi cho nhóm.":
+    "Reload the page and try again, or report a bug.",
+  "Xong! Game của bạn đã sẵn sàng.":
+    "Done! Your game is ready.",
+  "Có lỗi khi xử lý file này.":
+    "Something went wrong with this file.",
+  "Hãy thử lại bằng Chrome, Edge, Firefox hoặc Safari bản mới.":
+    "Try again in a recent Chrome, Edge, Firefox or Safari.",
+};
+const say = (text) => (document.documentElement.lang === "en" && ENGLISH[text]) || text;
+
 const $ = (id) => document.getElementById(id);
 const hex = (buffer) => Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, "0")).join("");
 const digest = async (algorithm, bytes) => hex(await crypto.subtle.digest(algorithm, bytes));
@@ -15,8 +68,8 @@ function show(message, detail = "", { bad = false, busy = false } = {}) {
   $("drop").hidden = true;
   $("status").hidden = false;
   $("status").classList.toggle("bad", bad);
-  $("message").textContent = message;
-  $("detail").textContent = detail;
+  $("message").textContent = say(message);
+  $("detail").textContent = say(detail);
   $("bar").hidden = !busy;
   $("save").hidden = true;
   $("again").hidden = busy;
@@ -65,7 +118,7 @@ function explainWrongRom(rom, info) {
       : new UserError("ROM Emerald này đã bị chỉnh sửa hoặc bị lỗi.", "Cần bản USA/Europe gốc, chưa vá, chưa Việt hóa.");
   if (code.startsWith("BPE"))
     return new UserError("Đây là Pokémon Emerald của vùng khác.", "Bản vá chỉ dùng cho bản USA/Europe tiếng Anh.");
-  return new UserError("Đây không phải Pokémon Emerald.", `File này là "${title}" (${code}).`);
+  return new UserError("Đây không phải Pokémon Emerald.", `"${title}" (${code})`);
 }
 
 function applyBps(source, patch) {
@@ -131,7 +184,7 @@ async function patch(file) {
     try { info = await infoReady; } catch { throw new UserError("Không tải được bản vá.", "Kiểm tra mạng rồi tải lại trang."); }
     if (rom.length !== info.sourceSize || await digest("SHA-1", rom) !== info.sourceSha1) throw explainWrongRom(rom, info);
 
-    show("ROM đúng rồi. Đang tải bản vá…", `Khoảng ${Math.round(info.downloadSize / 1e6)} MB`, { busy: true });
+    show("ROM đúng rồi. Đang tải bản vá…", `${Math.round(info.downloadSize / 1e6)} MB`, { busy: true });
     let bps;
     try { bps = await loadPatch(info); } catch { throw new UserError("Không tải được bản vá.", "Kiểm tra mạng rồi chọn lại file."); }
     show("Đang vá…", "", { busy: true });
@@ -140,7 +193,7 @@ async function patch(file) {
     if (await digest("SHA-256", game) !== info.targetSha256)
       throw new UserError("Vá không thành công.", "Hãy tải lại trang và thử lần nữa, hoặc báo lỗi cho nhóm.");
 
-    const name = `Emerald-Arena-VietHoa-${info.version}.gba`;
+    const name = info.saveAs; // the same for every version, so saves carry over
     show("Xong! Game của bạn đã sẵn sàng.", `${name}, 32 MB`);
     $("save").href = URL.createObjectURL(new Blob([game], { type: "application/octet-stream" }));
     $("save").download = name;

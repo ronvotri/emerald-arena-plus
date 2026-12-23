@@ -2,7 +2,7 @@
 
 Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né và ra chiêu thay vì đánh theo lượt. Toàn bộ chữ trong game đã dịch sang **tiếng Việt có dấu**.
 
-[English](README.en.md) · [Tải bản vá](../../releases) · [Báo lỗi](../../issues/new/choose) · [Ghi công](CREDITS.md)
+[English](README.en.md) · [**Chơi ngay**](https://ronvotri.github.io/emerald-arena-plus/) · [Báo lỗi](../../issues/new/choose) · [Ghi công](CREDITS.md)
 
 ![Màn tiêu đề](docs/images/title.png) ![Chiêu Double Kick trong arena](docs/images/double-kick.png)
 ![Thoại tiếng Việt](docs/images/mom.png) ![Chiêu Ice Beam trong arena](docs/images/ice-beam.png)
@@ -24,9 +24,9 @@ Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né v�
 
 1. Chuẩn bị ROM **Pokémon Emerald (USA/Europe) gốc**, chưa vá gì. Kho này không cung cấp ROM.
    SHA-1: `f3ae088181bf583e55daf962a92bb46f4f1d07b7`
-2. Tải file `.bps` ở mục [Releases](../../releases).
-3. Mở [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/), chọn ROM gốc và file `.bps`, bấm **Apply patch**.
-4. Mở file nhận được bằng [mGBA](https://mgba.io) 0.10 trở lên.
+2. Mở **[trang vá](https://ronvotri.github.io/emerald-arena-plus/)**, thả ROM vào rồi bấm **Tải game về**. ROM được xử lý ngay trong trình duyệt, không gửi đi đâu.
+   Muốn bản tiếng Anh không dịch thì dùng [trang này](https://ronvotri.github.io/emerald-arena-plus/en/).
+3. Mở file nhận được bằng [mGBA](https://mgba.io) 0.10 trở lên.
 
 | Nút | Trong arena |
 |---|---|
@@ -37,7 +37,9 @@ Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né v�
 | Giữ L + R rồi thả | Ném bóng; phím hướng để ngắm, B để thôi |
 | START | Pokémon / Túi / Chiêu / Tiếp tục |
 
-Đang chơi bản cũ? File save dùng tiếp được, chỉ cần đổi tên `.sav` cho trùng tên ROM mới.
+Muốn tự vá thì tải file `.bps` ở [Releases](../../releases) và dùng [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
+
+Đang chơi bản cũ? Tên game tải từ trang vá luôn giữ nguyên, nên cứ chép đè là save dùng tiếp. Từ QA11 trở về trước thì đổi tên `.sav` cho trùng một lần.
 
 ## Hỏi nhanh
 

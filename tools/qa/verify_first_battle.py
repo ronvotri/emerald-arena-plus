@@ -49,11 +49,12 @@ def main() -> int:
     ap.add_argument("--runner", type=Path, required=True)
     ap.add_argument("--workdir", type=Path, required=True)
     ap.add_argument("--nm", default="arm-none-eabi-nm")
+    ap.add_argument("--language", default="vi")
     args = ap.parse_args()
     runner = args.runner.resolve()
 
     subprocess.run([sys.executable, str(HERE / "step.py"), str(runner), str(args.rom),
-                    str(args.workdir), "--save", "after_battle", "--cols", "3",
+                    str(args.workdir), "--save", "after_battle", "--cols", "3", "--language", args.language,
                     "@" + str(HERE / "route_new_game_to_first_battle.txt")], check=True)
     state = args.workdir / "after_battle.ss"
     sym = symbols(args.elf, args.nm, {"gSaveBlock1Ptr", "gPlayerPartyCount"})

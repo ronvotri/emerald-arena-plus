@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 CREDIT_TEXT = "Việt hóa bởi Votri Valley"
+CREDIT_TEXT_EN = "Arena Plus by Votri Valley"
 CREDIT_IMAGE = "graphics/title_screen/translation_credit.png"
 FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -108,7 +109,7 @@ def generate_credit_png(workspace: Path, font_path: Path) -> Path:
 def generate_game_font_credit_png(workspace: Path) -> Path:
     """Draw the credit with the game's own normal font and a dark outline.
 
-    Needs build_vietnamese_source_font.py to have run on this workspace.
+    The Vietnamese line needs build_vietnamese_source_font.py to have run first.
     """
     from vietnamese_text_metrics import Metrics
 
@@ -393,7 +394,11 @@ def main() -> int:
     parser.add_argument("--game-font", action="store_true",
                         help="draw with the workspace's own pixel font instead of a TrueType font")
     parser.add_argument("--asset-only", action="store_true")
+    parser.add_argument("--english", action="store_true", help="credit line for the untranslated build")
     args = parser.parse_args()
+    if args.english:
+        global CREDIT_TEXT
+        CREDIT_TEXT = CREDIT_TEXT_EN
 
     workspace = args.workspace.resolve()
     if args.game_font:

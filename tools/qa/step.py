@@ -20,6 +20,7 @@ ap.add_argument("--load")
 ap.add_argument("--save")
 ap.add_argument("--sheet", default="sheet.png")
 ap.add_argument("--cols", type=int, default=3)
+ap.add_argument("--language", default="vi")
 ap.add_argument("commands")
 a = ap.parse_args()
 
@@ -34,8 +35,12 @@ for raw in a.commands.split(";"):
     cmd = raw.strip()
     if not cmd:
         continue
-    if cmd == "save @BEFORE_BATTLE":
-        cmd = f"save {(a.workdir / 'before_battle.ss').as_posix()}"
+    if cmd[2:4] == ": ":  # only for one language
+        if cmd[:2] != a.language:
+            continue
+        cmd = cmd[4:]
+    if cmd.startswith("save @"):
+        cmd = f"save {(a.workdir / (cmd[6:].lower() + '.ss')).as_posix()}"
     if cmd == "shot":
         shots.append(a.workdir / f"_shot{len(shots):02d}.png")
         cmd = f"shot {shots[-1].as_posix()}"

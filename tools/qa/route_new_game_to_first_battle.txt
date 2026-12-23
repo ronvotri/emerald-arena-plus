@@ -1,5 +1,6 @@
 # New game -> Birch rescue -> first Arena battle -> back to overworld -> Birch's lab.
 # Recorded on the Vietnamese source build (boy, default name mashed as AAAAAAA, Torchic).
+# "en:" lines only run on the untranslated build, whose texts are shorter.
 # Input timing only; `shot` lines mark the checkpoints worth looking at.
 wait 600
 mash A 10 40
@@ -69,6 +70,7 @@ mash A 3 80
 shot
 mash A 4 80
 mash A 4 80
+en: press A 4 80
 press UP 4 30
 press A 4 200
 mash A 3 80
@@ -84,6 +86,7 @@ press UP 30 150
 mash B 20 70
 wait 300
 mash B 20 70
+save @FIELD
 press DOWN 200 100
 wait 200
 press RIGHT 66 10

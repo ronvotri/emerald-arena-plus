@@ -15,6 +15,10 @@ permissions:
 
 jobs:
   build-and-play:
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [vi, en]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -28,8 +32,9 @@ jobs:
       - name: Prepare pinned sources
         run: bash tools/setup_workspace.sh build/workspace
       - name: Build
-        run: ARENA_PLUS=1 JOBS=4 bash tools/build_vietnamese_rom.sh build/workspace
+        run: GAME_LANG=${{ matrix.language }} ARENA_PLUS=1 JOBS=4 bash tools/build_vietnamese_rom.sh build/workspace
       - name: Every translation was applied
+        if: matrix.language == 'vi'
         run: |
           python3 - <<'PY'
           import json
@@ -37,11 +42,12 @@ jobs:
           for key in ("skipped", "keys_not_found_in_source", "manifest_key_conflicts", "fixed_windows_with_too_many_lines"):
               assert not r[key], (key, r[key])
           PY
-      - name: Play the first battle, every added move and ball throws
+      - name: Play the first battle, every added move and ball throws, read the small text
         run: |
           gcc -O2 -DUSE_PNG -o build/gba_runner tools/qa/gba_runner.c -lmgba -lpng
           common=(--rom build/workspace/pokeemerald.gba --elf build/workspace/pokeemerald.elf --runner build/gba_runner)
-          python3 tools/qa/verify_first_battle.py "${common[@]}" --workdir build/qa
+          python3 tools/qa/verify_first_battle.py "${common[@]}" --language ${{ matrix.language }} --workdir build/qa
           python3 tools/qa/verify_arena_moves.py "${common[@]}" --state build/qa/before_battle.ss \
             --source build/workspace --workdir build/qa/moves
           python3 tools/qa/verify_ball_throw.py "${common[@]}" --state build/qa/before_battle.ss --source build/workspace --workdir build/qa/ball
+          python3 tools/qa/verify_small_text.py "${common[@]}" --qa build/qa --workdir build/qa/text

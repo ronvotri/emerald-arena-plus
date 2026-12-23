@@ -5,7 +5,7 @@ Source-level and fail-closed: every edit needs its exact 0.13.0 anchor. New
 moves reuse the arena's existing action kinds and effect art; damage, accuracy,
 type chart and status rules stay Emerald's own (see native_extra.inc).
 
-usage: extend_arena_moves.py --workspace WS
+usage: extend_arena_moves.py --workspace WS [--language vi|en]
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import capture_and_shiny  # noqa: E402
+import small_text  # noqa: E402
 
 # type look: (projectile visual, melee visual, palette)
 LOOK = {
@@ -132,7 +133,9 @@ def stat_cases(table: dict[str, str], sign: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workspace", type=Path, required=True)
-    ws = ap.parse_args().workspace
+    ap.add_argument("--language", choices=("vi", "en"), default="vi")
+    args = ap.parse_args()
+    ws = args.workspace
     rows = profile_rows()
 
     replace(ws / "include/arena_moves.h", [
@@ -260,6 +263,7 @@ def main() -> None:
          " | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR);\n"
          "        LoadBattleTextboxAndBackground();\n        gBattle_BG3_X = 256;\n")])
     capture_and_shiny.apply(ws, replace)
+    small_text.apply(ws, replace, args.language == "vi")
     print(f"arena moves: {stock} stock + {len(rows)} added")
 
 

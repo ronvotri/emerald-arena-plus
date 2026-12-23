@@ -1,5 +1,13 @@
 # Các bản phát hành
 
+## QA12 – 23/12/2026
+- Sửa bảng lên cấp ngoài bản đồ bị mất chữ có dấu và chữ thường.
+- Hiện lại số cấp của hai bên trong arena.
+- Việt hóa dòng nhắc ném bóng và khung tạm dừng trong arena.
+- Thêm bản tiếng Anh không dịch, và trang vá trực tuyến cho cả hai bản.
+
+SHA-256 của ROM sau khi vá: `cc92e92f3b1681fdefac90c474ff76656157acc7325a59c6b6e31bc6a2dacc59` (Việt hóa), `cc0bc92e4d7cbd0f43533d840a5f0e9fd72b4645d9af3fc3ef3f7eeb08e3c099` (tiếng Anh)
+
 ## QA11 – 23/12/2026
 - Chọn bóng trong túi là ngắm và ném ngay trong arena, dùng được mọi loại bóng; L+R ném tiếp loại vừa chọn.
 - Ném trượt mất bóng nhưng Pokémon không bỏ đi.

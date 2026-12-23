@@ -87,12 +87,6 @@ NEVER_ABBREVIATE = {"THÔNG TIN", "TÙY CHỌN", "VẬT PHẨM", "ÂM THANH", "T
 NEVER_ABBREVIATE_FILES = {"src/data/text/nature_names.h"}
 
 
-# Arena's 3x5 HUD lettering only has A-Z, 0-9 and a few signs: accented letters
-# silently disappear. The user chose to keep these strings in English.
-TINY_HUD_FILES = {"src/arena_capture.inc"}
-TINY_HUD_LABELS = {("src/realtime_arena.c", "help"), ("src/realtime_arena.c", "sQualityTabs")}
-
-
 def abbreviate_label(vi: str, budget: int, metrics) -> str:
     """Project convention for labels that overflow: TẤN CÔNG -> T.CÔNG.
 
@@ -214,7 +208,6 @@ def main() -> int:
     sites: list[dict] = []
     reflowed = 0
     too_many_lines: dict[str, int] = {}
-    tiny_hud_kept_english = 0
     abbreviated: dict[str, list[str]] = {}
     labels_over: dict[str, int] = {}
     metrics = Metrics(ws) if args.reflow_width else None
@@ -302,9 +295,6 @@ def main() -> int:
                             vi = short
                         if metrics.width(vi) > budget:
                             labels_over[f"{rel}::{label}"] = metrics.width(vi) - budget
-                if rel in TINY_HUD_FILES or (rel, label) in TINY_HUD_LABELS:
-                    tiny_hud_kept_english += 1
-                    continue
                 sites.append({"site": f"{rel}::{label}", "kind": "c", "english": english, "vi": vi})
                 body = text[start:end]
                 first_q, last_q = body.find('"'), body.rfind('"')
@@ -329,7 +319,6 @@ def main() -> int:
         "applied_sites": len(applied),
         "reflowed_strings": reflowed,
         "fixed_windows_with_too_many_lines": too_many_lines,
-        "tiny_hud_strings_kept_english": tiny_hud_kept_english,
         "labels_abbreviated": abbreviated,
         "single_line_strings_still_wider_than_budget": labels_over,
         "identical_to_english": unchanged,
