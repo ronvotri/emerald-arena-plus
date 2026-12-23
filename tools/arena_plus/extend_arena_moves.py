@@ -10,9 +10,12 @@ usage: extend_arena_moves.py --workspace WS
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import capture_and_shiny  # noqa: E402
 
 # type look: (projectile visual, melee visual, palette)
 LOOK = {
@@ -256,6 +259,7 @@ def main() -> None:
          "        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR"
          " | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR);\n"
          "        LoadBattleTextboxAndBackground();\n        gBattle_BG3_X = 256;\n")])
+    capture_and_shiny.apply(ws, replace)
     print(f"arena moves: {stock} stock + {len(rows)} added")
 
 

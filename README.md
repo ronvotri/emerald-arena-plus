@@ -15,6 +15,10 @@ Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né v�
 - **Tiếng Việt:** thoại, menu, túi đồ, Pokédex, thông báo trận đấu. Tên Pokémon, chiêu và vật phẩm giữ tiếng Anh.
 - **266 chiêu dùng được trong arena** (bản gốc có 88): Double Kick, Bulk Up, Confusion, Earthquake, Thunderbolt, Ice Beam, Sleep Powder, Recover…
 - **Ít bị đẩy về đánh theo lượt hơn:** Pokémon cầm Exp. Share, Quick Claw, đồ tăng sức mạnh theo hệ hay berry chữa trạng thái vẫn vào arena.
+- **Ném mọi loại bóng ngay trong arena**, chọn từ túi rồi ngắm và ném.
+- **Thấy được shiny:** 187 loài có màu shiny trong arena, kèm lấp lánh. Shiny hoang luôn còn ít nhất 1 HP nên không lỡ tay hạ gục.
+
+![Ngắm ném Master Ball](docs/images/aim.png) ![Shiny xuất hiện trong arena](docs/images/shiny.png)
 
 ## Cách chơi
 
@@ -30,6 +34,7 @@ Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né v�
 | A | Đánh |
 | B + hướng | Né |
 | L / R | Đổi chiêu |
+| Giữ L + R rồi thả | Ném bóng; phím hướng để ngắm, B để thôi |
 | START | Pokémon / Túi / Chiêu / Tiếp tục |
 
 Đang chơi bản cũ? File save dùng tiếp được, chỉ cần đổi tên `.sav` cho trùng tên ROM mới.
@@ -39,6 +44,8 @@ Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né v�
 **Sao vẫn có trận đánh theo lượt?** Đấu đôi luôn theo lượt. Ngoài ra còn vài đồ cầm (Leftovers, Choice Band, King's Rock, Shell Bell…) và đặc tính (Truant, Trace, Speed Boost…) chưa hỗ trợ. Thử bỏ đồ đang cầm hoặc đổi con ra trước.
 
 **Sao có chiêu không chọn được trong arena?** Còn khoảng 88 chiêu chưa làm, chủ yếu là chiêu hỗ trợ (Roar, Taunt, Leech Seed, Sunny Day…), chiêu hạ gục một đòn, Explosion, Dive, Bounce.
+
+**Ném trượt thì sao?** Mất quả bóng đó, còn Pokémon vẫn ở lại.
 
 **Chiêu có y hệt bản gốc không?** Sát thương, hệ và độ chính xác theo công thức của Emerald. Vài thứ được đơn giản hóa: rối loạn chỉ làm khựng lại, chiêu đánh nhiều lần gộp thành một đòn, phản đòn không tự hạ gục mình.
 

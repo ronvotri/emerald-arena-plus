@@ -1,5 +1,14 @@
 # Các bản phát hành
 
+## QA11 – 23/12/2026
+- Chọn bóng trong túi là ngắm và ném ngay trong arena, dùng được mọi loại bóng; L+R ném tiếp loại vừa chọn.
+- Ném trượt mất bóng nhưng Pokémon không bỏ đi.
+- Pokémon shiny hiện màu riêng trong arena, có lấp lánh và dòng báo.
+- Shiny hoang trong arena luôn còn ít nhất 1 HP.
+- Bắt được trong arena thì có trang Pokédex và được đặt biệt danh.
+
+SHA-256 của ROM sau khi vá: `5619084763c24a922c37c2a03d3501097960aec7c4634626adfc37ef884a378b`
+
 ## QA10 – 23/12/2026
 - Sửa màn hình đen hơn 10 giây khi ném bóng từ túi (lỗi có sẵn trong Emerald Arena 0.13.0).
 - Sửa màn hình đen ở câu hỏi đặt biệt danh sau khi bắt được Pokémon (cũng từ bản gốc).

@@ -37,7 +37,7 @@ else
   python3 "$repo/tools/apply_title_credit.py" "$ws" --game-font
 fi
 make -C "$ws" -j"${JOBS:-6}" > "$out/make_vi.log" 2>&1 || {
-  grep -E 'warning:|error' "$out/make_vi.log" | sort | uniq -c | sort -rn | head -n 40
+  grep -E 'warning:|error|undeclared|undefined|Error [0-9]' "$out/make_vi.log" | sort | uniq -c | sort -rn | head -n 40
   exit 1
 }
 grep -E 'ROM:' "$out/make_vi.log"

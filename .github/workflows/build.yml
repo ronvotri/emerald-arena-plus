@@ -44,4 +44,4 @@ jobs:
           python3 tools/qa/verify_first_battle.py "${common[@]}" --workdir build/qa
           python3 tools/qa/verify_arena_moves.py "${common[@]}" --state build/qa/before_battle.ss \
             --source build/workspace --workdir build/qa/moves
-          python3 tools/qa/verify_ball_throw.py "${common[@]}" --state build/qa/before_battle.ss --workdir build/qa/ball
+          python3 tools/qa/verify_ball_throw.py "${common[@]}" --state build/qa/before_battle.ss --source build/workspace --workdir build/qa/ball

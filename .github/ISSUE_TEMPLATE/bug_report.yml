@@ -13,7 +13,7 @@ body:
     validations: {required: true}
   - type: input
     id: version
-    attributes: {label: Phiên bản, placeholder: "Ví dụ: QA10"}
+    attributes: {label: Phiên bản, placeholder: "Ví dụ: QA11"}
     validations: {required: true}
   - type: input
     id: emulator

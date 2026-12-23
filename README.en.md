@@ -8,6 +8,8 @@ What this adds to Emerald Arena:
 
 - A complete Vietnamese translation with a collision-free accented font.
 - 178 more moves usable in the arena, 266 in total. Damage, type chart and accuracy are Emerald's own.
+- Any Poké Ball can be aimed and thrown inside the arena, straight from the bag.
+- Shiny Pokémon show their colours there, and a wild shiny always keeps its last hit point.
 - More held items allowed in the arena: Exp. Share, Quick Claw, type boosters, status berries and others.
 
 **Test release.** Every added move was exercised from both sides of a real arena battle, but only the opening of the story has been played through.
