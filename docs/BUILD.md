@@ -37,9 +37,12 @@ python3 tools/qa/verify_first_battle.py --rom build/workspace/pokeemerald.gba \
 python3 tools/qa/verify_arena_moves.py --rom build/workspace/pokeemerald.gba \
   --elf build/workspace/pokeemerald.elf --runner build/gba_runner \
   --state build/qa/before_battle.ss --source build/workspace --workdir build/qa/moves
+python3 tools/qa/verify_ball_throw.py --rom build/workspace/pokeemerald.gba \
+  --elf build/workspace/pokeemerald.elf --runner build/gba_runner \
+  --state build/qa/before_battle.ss --workdir build/qa/ball
 ```
 
-Bài đầu tự chơi từ game mới tới phòng thí nghiệm của Birch. Bài sau cho cả hai bên dùng thử từng chiêu mới.
+Bài đầu tự chơi từ game mới tới phòng thí nghiệm của Birch. Bài thứ hai cho cả hai bên dùng thử từng chiêu mới. Bài thứ ba ném bóng từ túi và kiểm tra màn hình không bị đen.
 
 ## Cấu trúc
 

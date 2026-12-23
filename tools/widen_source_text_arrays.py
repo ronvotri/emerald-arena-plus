@@ -33,6 +33,14 @@ def main() -> None:
             raise SystemExit(f"{rel}: expected exactly one occurrence of {old!r}")
         path.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
         print(f"{rel}: widened")
+    # The battle Yes/No box is 24 px wide; "Không" only fits it in the narrow font.
+    path = args.workspace / "src/battle_message.c"
+    text = path.read_text(encoding="utf-8")
+    old = "    [B_WIN_YESNO] = {\n        .fillValue = PIXEL_FILL(0xE),\n        .fontId = FONT_NORMAL,"
+    if text.count(old) != 2:
+        raise SystemExit("battle_message.c: expected two Yes/No window styles")
+    path.write_text(text.replace(old, old.replace("FONT_NORMAL", "FONT_NARROW")), encoding="utf-8", newline="\n")
+    print("src/battle_message.c: narrow Yes/No box")
 
 
 if __name__ == "__main__":

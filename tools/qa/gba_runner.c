@@ -10,6 +10,7 @@
  *   shot FILE.png         write a screenshot
  *   peek8 ADDR / peek16 ADDR / peek32 ADDR   print memory (hex address)
  *   poke8 ADDR VALUE / poke16 / poke32       write memory (decimal value)
+ *   dark on / dark off    report every stretch of 10 or more black frames
  *   tag TEXT              print TEXT, to label the peeks that follow
  * The battery save is kept next to the ROM as ROM.sav by mGBA's autoload.
  */
@@ -51,10 +52,31 @@ static int parseKeys(const char* s) {
 	return keys;
 }
 
+static color_t* video;
+static unsigned pixels;
+static int watchDark, darkFrames;
+static long clockFrames;
+
 static void run(struct mCore* core, int keys, int frames) {
 	core->setKeys(core, keys);
 	for (int i = 0; i < frames; ++i) {
 		core->runFrame(core);
+		++clockFrames;
+		if (!watchDark) {
+			continue;
+		}
+		unsigned lit = 0;
+		for (unsigned p = 0; p < pixels; ++p) {
+			lit += (video[p] & 0xF0F0F0) != 0;
+		}
+		if (lit * 50 < pixels) { /* under 2% of the screen shows anything */
+			++darkFrames;
+		} else {
+			if (darkFrames >= 10) {
+				printf("dark %d frames (%.2f s) ending at frame %ld\n", darkFrames, darkFrames / 59.73, clockFrames);
+			}
+			darkFrames = 0;
+		}
 	}
 }
 
@@ -75,7 +97,8 @@ int main(int argc, char** argv) {
 	mCoreInitConfig(core, NULL);
 	unsigned w, h;
 	core->desiredVideoDimensions(core, &w, &h);
-	color_t* video = calloc(w * h, sizeof(color_t));
+	pixels = w * h;
+	video = calloc(pixels, sizeof(color_t));
 	core->setVideoBuffer(core, video, w);
 	if (!mCoreLoadFile(core, argv[1])) {
 		fprintf(stderr, "cannot load ROM\n");
@@ -136,6 +159,12 @@ int main(int argc, char** argv) {
 				return 1;
 			}
 			vf->close(vf);
+		} else if (!strcmp(cmd, "dark")) {
+			if (watchDark && darkFrames >= 10) {
+				printf("dark %d frames (%.2f s) still black at frame %ld\n", darkFrames, darkFrames / 59.73, clockFrames);
+			}
+			watchDark = !strcmp(a, "on");
+			darkFrames = 0;
 		} else if (!strcmp(cmd, "tag")) {
 			printf("tag %s\n", a);
 		} else if (!strncmp(cmd, "poke", 4)) {

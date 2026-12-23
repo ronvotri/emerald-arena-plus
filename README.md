@@ -42,7 +42,7 @@ Pokémon Emerald với trận đấu **thời gian thực**: tự chạy, né v�
 
 **Chiêu có y hệt bản gốc không?** Sát thương, hệ và độ chính xác theo công thức của Emerald. Vài thứ được đơn giản hóa: rối loạn chỉ làm khựng lại, chiêu đánh nhiều lần gộp thành một đòn, phản đòn không tự hạ gục mình.
 
-**Màn hình tối 1–2 giây khi dùng đồ hoặc đổi Pokémon?** Nhiều khả năng do cách mod Arena hoạt động, đang xác minh.
+**Màn hình tối khoảng 1 giây khi vào trận, mở túi hoặc đổi Pokémon?** Đó là lúc game chuyển cảnh. Lỗi đen hơn 10 giây khi ném bóng đã sửa từ QA10; nếu vẫn gặp thì bạn đang dùng bản cũ.
 
 ## Tham gia
 

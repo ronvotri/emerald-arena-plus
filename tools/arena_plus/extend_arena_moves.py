@@ -169,7 +169,7 @@ def main() -> None:
                                                    encoding="utf-8", newline="\n")
     replace(ws / "src/battle_script_commands.c", [
         ("s32 RealtimeArena_ResolveDamage(u8 attacker, u8 target, u16 move)\n{",
-         '#include "arena_moves.h"\n#include "arena_extra_native.inc"\n'
+         '#include "arena_moves.h"\n#include "gpu_regs.h"\n#include "arena_extra_native.inc"\n'
          "s32 RealtimeArena_ResolveDamage(u8 attacker, u8 target, u16 move)\n{"),
         ("    gBattlescriptCurrInstr = scratch;\n    Cmd_accuracycheck();\n    // Native accuracy calls",
          "    gBattlescriptCurrInstr = scratch;\n    ArenaExtra_PrePower(attacker, target, move);\n"
@@ -237,6 +237,25 @@ def main() -> None:
          "gBattleMons[side].moves[slot]==MOVE_PROTECT||gBattleMons[side].moves[slot]==MOVE_DETECT||"),
         ("||gBattleMons[i].moves[j]==MOVE_PROTECT)", "||gBattleMons[i].moves[j]==MOVE_PROTECT||gBattleMons[i].moves[j]==MOVE_DETECT)"),
     ])
+    # Stock 0.13.0 keeps the classic screen blanked after the bag closes, which is
+    # right for a Potion but hides the whole throw when a ball was chosen.
+    replace(ws / "src/battle_main.c", [
+        ("        gLastUsedItem=gBattleBufferB[0][1]|(gBattleBufferB[0][2]<<8);\n    else UpdateBattlerPartyOrdersOnSwitch();\n",
+         "    {\n        gLastUsedItem=gBattleBufferB[0][1]|(gBattleBufferB[0][2]<<8);\n"
+         "        if(gLastUsedItem<=LAST_BALL && gRealtimeArenaQuietIntro)\n        {\n"
+         "            gRealtimeArenaQuietIntro=FALSE;\n"
+         "            SetGpuReg(REG_OFFSET_DISPCNT,gArenaQuietDisplay);\n        }\n    }\n"
+         "    else UpdateBattlerPartyOrdersOnSwitch();\n")])
+    # Skipping the battle intro also skips the only code that opens the display
+    # windows, so everything after the Pokédex page (the nickname question) was black.
+    replace(ws / "src/battle_script_commands.c", [
+        ("    case 3:\n        InitBattleBgsVideo();\n        LoadBattleTextboxAndBackground();\n        gBattle_BG3_X = 256;\n",
+         "    case 3:\n        InitBattleBgsVideo();\n"
+         "        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR"
+         " | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR);\n"
+         "        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR"
+         " | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR);\n"
+         "        LoadBattleTextboxAndBackground();\n        gBattle_BG3_X = 256;\n")])
     print(f"arena moves: {stock} stock + {len(rows)} added")
 
 
