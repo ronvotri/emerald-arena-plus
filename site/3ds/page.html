@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} – Nintendo 3DS</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2316845b' d='M4 0l3 2v4L4 8 1 6V2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<style>
+html[lang=vi] [data-l=en], html[lang=en] [data-l=vi] { display: none; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+fieldset label { cursor: pointer; }
+fieldset input { accent-color: var(--green); }
+ol { padding-left: 1.4em; max-width: 62ch; }
+li { margin-bottom: 8px; }
+.shots.wide { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+</style>
+</head>
+<body data-game="{{game}}">
+<main>
+  <header>
+    <h1>{{title}} <span>Nintendo 3DS</span></h1>
+    {{intro}}
+  </header>
+
+  <section class="patcher" aria-labelledby="patch-title">
+    <h2 id="patch-title"><span data-l="vi">Tạo game</span><span data-l="en">Build the game</span> <span id="version"></span></h2>
+    <fieldset>
+      <legend><span data-l="vi">Ngôn ngữ trong game</span><span data-l="en">Game language</span></legend>
+      <label><input type="radio" name="lang" value="vi" checked> Tiếng Việt</label>
+      <label><input type="radio" name="lang" value="en"> English</label>
+    </fieldset>
+    <label id="drop" for="file">
+      <input id="file" type="file">
+      <strong><span data-l="vi">Chọn hoặc thả ROM Pokémon Emerald vào đây</span><span data-l="en">Choose or drop your Pokémon Emerald ROM here</span></strong>
+      <span data-l="vi">Bản USA/Europe gốc, file .gba hoặc .zip</span><span data-l="en">Unmodified USA/Europe version, .gba or .zip</span>
+    </label>
+    <div id="status" role="status" aria-live="polite" hidden>
+      <p id="message"></p>
+      <p id="detail"></p>
+      <progress id="bar" max="100" hidden></progress>
+      <a id="save" class="button" hidden><span data-l="vi">Tải game về</span><span data-l="en">Download the game</span></a>
+      <button id="again" type="button" hidden><span data-l="vi">Chọn file khác</span><span data-l="en">Choose another file</span></button>
+    </div>
+    <p class="privacy" data-l="vi">ROM được xử lý ngay trong trình duyệt và không gửi đi đâu. Trang này không cung cấp ROM.</p>
+    <p class="privacy" data-l="en">Your ROM is processed in the browser and is not sent anywhere. This page does not provide ROMs.</p>
+  </section>
+
+  {{shots}}
+  <section class="help" data-l="vi">
+    <h2>Cài vào máy</h2>
+    <p>Cần máy 3DS hoặc 2DS đã hack (Luma3DS) có Homebrew Launcher.</p>
+    <ol>
+      <li>Tắt máy, cắm thẻ SD vào máy tính rồi giải nén file vừa tải ra gốc thẻ. Nếu máy hỏi, chọn ghi đè.</li>
+      <li>Lắp thẻ lại, mở Homebrew Launcher và chọn <strong>{{title}}</strong>.</li>
+      <li>Không có tiếng? Làm phần cài âm thanh trên <a href="https://emerald-3ds.com/">emerald-3ds.com</a>, chỉ cần một lần.</li>
+    </ol>
+    <p>Bản tiếng Việt và tiếng Anh dùng chung file save. Muốn đổi ngôn ngữ, tạo lại game với ngôn ngữ kia rồi chép đè. Save nằm ở <code>/3ds/{{folder}}/emerald3ds.sav</code>, nhớ giữ một bản dự phòng.</p>
+    <p>{{other_vi}}</p>
+  </section>
+  <section class="help" data-l="en">
+    <h2>Install</h2>
+    <p>You need a 3DS or 2DS with custom firmware (Luma3DS) and the Homebrew Launcher.</p>
+    <ol>
+      <li>Turn the console off, put its SD card in your computer and extract the downloaded file to the root of the card. Overwrite if asked.</li>
+      <li>Put the card back, open the Homebrew Launcher and choose <strong>{{title}}</strong>.</li>
+      <li>No sound? Follow the sound setup on <a href="https://emerald-3ds.com/">emerald-3ds.com</a>, once per console.</li>
+    </ol>
+    <p>Both languages share one save. To change language, build the other one and overwrite. The save is <code>/3ds/{{folder}}/emerald3ds.sav</code>; keep a backup.</p>
+    <p>{{other_en}}</p>
+  </section>
+
+  <footer>
+    <p><span data-l="vi">Bản thử nghiệm, có thể còn lỗi.</span><span data-l="en">Test version, bugs are likely.</span> <a href="https://github.com/ronvotri/emerald-arena-plus/issues/new/choose"><span data-l="vi">Báo lỗi</span><span data-l="en">Report a bug</span></a> · <a href="https://github.com/ronvotri/emerald-arena-plus"><span data-l="vi">Mã nguồn</span><span data-l="en">Source</span></a></p>
+    <p><span data-l="vi">Dựa trên</span><span data-l="en">Based on</span> <a href="https://github.com/ZallaxDev/emerald-3ds">Emerald 3DS</a> 0.6.1 <span data-l="vi">của Zallax và cộng sự</span><span data-l="en">by Zallax and contributors</span> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). {{credit}}</p>
+    <p data-l="vi">Dự án cộng đồng phi lợi nhuận, không chính thức. Pokémon thuộc về Nintendo, Game Freak, Creatures và The Pokémon Company.</p>
+    <p data-l="en">Non-profit, unofficial community project. Pokémon belongs to Nintendo, Game Freak, Creatures and The Pokémon Company.</p>
+  </footer>
+</main>
+<script src="../3ds/app.js"></script>
+</body>
+</html>

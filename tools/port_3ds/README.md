@@ -1,18 +1,17 @@
-# Emerald 3DS, tiếng Việt
+# Nintendo 3DS versions
 
-Công cụ ghép bản dịch này vào [Emerald 3DS](https://github.com/ZallaxDev/emerald-3ds)
-của Zallax và những người đóng góp (CC BY-NC-SA 4.0, phi thương mại).
+Built on [Emerald 3DS](https://github.com/ZallaxDev/emerald-3ds) 0.6.1 by Zallax and
+contributors. This folder is CC BY-NC-SA 4.0, like the project it changes.
 
-Hai bản tách riêng, để người chơi tự chọn:
-
-| Bản | Trận đấu | Thư mục trên thẻ SD | Tình trạng |
+| Page | Game | Languages | SD folder |
 |---|---|---|---|
-| Việt hóa | theo lượt, như Emerald gốc | `/3ds/emerald3ds-vn` | build được |
-| Việt hóa + Arena Plus | thời gian thực | thư mục riêng khác | đang làm |
+| `3ds/` | Emerald 3DS, turn-based | Vietnamese, English | `/3ds/emerald3ds-vn` |
+| `3ds-arena/` | Emerald Arena Plus, real time | Vietnamese, English | `/3ds/emerald3ds-vn-arena` |
 
-- `build_3ds.sh`: dựng bản Việt hóa từ bản sao mã nguồn Emerald 3DS.
-- `apply_vietnamese.py`: ghép bản dịch và bộ chữ.
-- `new_texts.vi.json`: câu chỉ có ở bản 3DS.
-- `merge_arena.py`: ghép mã Arena. Chưa build xong, chưa dùng trong `build_3ds.sh`.
+The languages of one game share its folder and save. Neither touches `/3ds/emerald3ds`.
 
-File `.3dsx` dựng ra có chứa dữ liệu game: không đăng lên mạng, không đưa vào kho.
+1. `TARGET=release build_3ds.sh` (`GAME_LANG=en`, `ARENA=`, `ARENA_ART=`): the program, without game data.
+2. `release_3ds.sh`: the recipe that rebuilds the game data from a player's ROM.
+3. `package_3ds.py`: the files the web page downloads, attached to a `3ds-...` release.
+
+Never publish `emerald3ds.3dsx` (the development build) or a `.pak`: both hold game data.

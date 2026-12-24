@@ -1,5 +1,13 @@
 # Các bản phát hành
 
+## 3DS QA1
+
+Hai game cho Nintendo 3DS, dựa trên Emerald 3DS 0.6.1, mỗi game có tiếng Việt và tiếng Anh:
+
+- **Emerald 3DS:** đánh theo lượt như bản gốc.
+- **Emerald Arena Plus:** đánh thời gian thực, ra chiêu, ném bóng, mở túi và đổi Pokémon ở màn hình dưới.
+- Tạo game ngay trên trang web từ ROM gốc. Đổi ngôn ngữ vẫn giữ save.
+
 ## QA12 – 23/12/2026
 - Sửa bảng lên cấp ngoài bản đồ bị mất chữ có dấu và chữ thường.
 - Hiện lại số cấp của hai bên trong arena.

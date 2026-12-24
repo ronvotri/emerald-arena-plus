@@ -60,6 +60,36 @@ MANUAL = [
 ]
 
 
+def edit(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    if text.count(old) != 1:
+        raise SystemExit(f"{path.name}: expected one {old.strip().splitlines()[0]!r}, found {text.count(old)}")
+    path.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
+
+
+def adapt_to_port(tree: Path) -> None:
+    evolution = tree / "src/arena_evolution.inc"
+    text = evolution.read_text(encoding="utf-8")
+    declaration = "extern const unsigned char BattleScript_ArenaEvolutionLearn[];\n"
+    if declaration not in text:
+        evolution.write_text(declaration + text, encoding="utf-8", newline="\n")
+    # The port replaces every INCBIN by a 4-byte stub resolved at run time. The
+    # arena indexes its art frame by frame, so its units keep the real data
+    # (it goes to the game data bundle like any other table). The arena is one
+    # 240x160 picture: GBA geometry, magnified to the top screen.
+    edit(tree / "3ds_port/full.mk", "# GBA screens shown centred, margins only", """# Emerald Arena: real art instead of asset stubs, one whole GBA picture.
+ARENA_OBJS := $(patsubst $(ROOT)/%.c,build/root/%.o,$(wildcard $(ROOT)/src/arena_*.c) $(ROOT)/src/realtime_arena.c)
+$(ARENA_OBJS): FULLCFLAGS += -U__INTELLISENSE__ -DCTR_GBA_STAGE -DCTR_STAGE_ZOOMED \\
+	-include $(abspath compat/ctr_gba_stage.h)
+$(ARENA_OBJS): compat/ctr_gba_stage.h $(ROOT)/include/gba/defines.h
+# GBA screens shown centred, margins only""")
+    edit(tree / "tools/port_common/gen_asset_table.py", "    for src_path in files:\n", """    for src_path in files:
+        # Emerald Arena's units hold their real art (full.mk, ARENA_OBJS).
+        if src_path.name.startswith(("arena_", "realtime_arena")):
+            continue
+""")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", type=Path, required=True)
@@ -84,6 +114,7 @@ def main() -> None:
             raise SystemExit(f"{rel}: expected one {old.strip().splitlines()[0]!r}, found {text.count(old)}")
         path.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
     shutil.copytree(game / "overlay", tree, dirs_exist_ok=True)
+    adapt_to_port(tree)
     print(f"merged: {len(expected)} files by hand, the rest by patch")
 
 

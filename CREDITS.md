@@ -4,6 +4,7 @@
 - **Emerald Arena 0.13.0:** German Burgardt và những người đóng góp. Danh sách đầy đủ của họ, gồm tác giả hình ảnh, sprite và ý tưởng, nằm trong [docs/ARENA-CREDITS.md](docs/ARENA-CREDITS.md); giấy phép ở [docs/ARENA-LICENSE.txt](docs/ARENA-LICENSE.txt).
 - **Đấu trường cộng đồng:** Oswarlin (@Oswarlin3).
 - **Sprite trong arena:** những người đóng góp của [PMDCollab/SpriteCollab](https://github.com/PMDCollab/SpriteCollab) và CHUNSOFT.
+- **Bản Nintendo 3DS:** dựa trên [Emerald 3DS](https://github.com/ZallaxDev/emerald-3ds) 0.6.1 của Zallax và những người đóng góp, giấy phép [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Đã thay đổi: chữ và font tiếng Việt, chế độ Arena Plus, bảng chiêu ở màn hình dưới, thư mục lưu riêng. Phần sửa cho bản 3DS (`tools/port_3ds/`, `site/3ds/`) dùng cùng giấy phép đó.
 - **Mã nguồn Emerald:** [pret/pokeemerald](https://github.com/pret/pokeemerald).
 - **Pokémon** và nội dung gốc thuộc về Nintendo, Game Freak, Creatures và The Pokémon Company.
 

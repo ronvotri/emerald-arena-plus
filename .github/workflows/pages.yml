@@ -47,7 +47,10 @@ jobs:
         run: |
           tag=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq 'map(select((.draft | not) and any(.assets[]; .name | test("VietHoa.*-patch.zip$")))) | max_by(.published_at) | .tag_name')
           gh release download "$tag" --pattern '*-patch.zip' --dir package
-          python3 site/build.py package _site
+          # The 3DS versions have releases of their own (tag 3ds-...), the newest is served.
+          tag3ds=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq 'map(select((.draft | not) and any(.assets[]; .name == "builds.json"))) | max_by(.published_at) | .tag_name // empty')
+          if [ -n "$tag3ds" ]; then gh release download "$tag3ds" --pattern '*.zip' --pattern builds.json --dir 3ds-files; fi
+          python3 site/build.py package _site ${tag3ds:+3ds-files}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deploy
