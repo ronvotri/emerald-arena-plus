@@ -26,7 +26,8 @@ build() { # game language folder program uniqueid title
     cp "$here/arena-banner-$lang.png" "$dir/art/banner.png"
     cp "$here/arena-icon-$lang.png" "$dir/art/icon.png"
   else
-    cp "$upstream/assets/artwork/banner.png" "$upstream/assets/artwork/icon.png" "$dir/art/"
+    cp "$here/emerald-banner.png" "$dir/art/banner.png"
+    cp "$here/emerald-icon.png" "$dir/art/icon.png"
   fi
   make -C "$dir" ART=art APP_TITLE="$title" APP_SHORT="$title" APP_AUTHOR="Zallax, Votri Valley" \
     CIA="dist/$program-$lang.cia" >"$dir/make.log" 2>&1 || { tail -20 "$dir/make.log" >&2; exit 1; }
