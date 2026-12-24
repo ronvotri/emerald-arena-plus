@@ -145,9 +145,19 @@ async function build(file) {
         return fail(say("failed"), `${say("retry")} (${data.code})`);
       }
       show(say("zip"), "", { progress: 0.99 });
-      setTimeout(() => {
+      setTimeout(async () => {
         const names = [variant.program + ".3dsx", variant.program + ".smdh", "emerald3ds.pak"];
-        const zip = makeZip(data.files.map((bytes, i) => [`3ds/${variant.folder}/${names[i]}`, bytes]));
+        const files = data.files.map((bytes, i) => [`3ds/${variant.folder}/${names[i]}`, bytes]);
+        // The HOME Menu shortcut: FBI installs it from the card. It starts the .3dsx above.
+        try {
+          const r = await fetch(`../3ds/cia/${variant.program}-${lang}.cia`, { cache: "no-cache" });
+          if (!r.ok) throw new Error(r.status);
+          files.push([`cias/${variant.program}.cia`, new Uint8Array(await r.arrayBuffer())]);
+        } catch (error) {
+          console.error(error);
+          return fail(say("network"), "");
+        }
+        const zip = makeZip(files);
         const name = variant[lang].saveAs;
         show(say("done"), `${name}, ${Math.round(zip.size / 1e6)} MB`);
         $("save").href = URL.createObjectURL(zip);

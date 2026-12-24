@@ -70,6 +70,7 @@ def add_3ds(files: Path, out: Path) -> None:
     (out / "3ds").mkdir(exist_ok=True)
     for path in [*files.glob("*.zip"), files / "builds.json", SITE / "3ds/app.js", SITE / "3ds/worker.js"]:
         shutil.copy(path, out / "3ds" / path.name)
+    shutil.copytree(SITE / "3ds/cia", out / "3ds/cia", dirs_exist_ok=True)
     template = (SITE / "3ds/page.html").read_text(encoding="utf-8")
     for folder, values in PAGES_3DS.items():
         shots = [p for p in sorted((SITE.parent / "docs/images").glob(f"3ds-{values['game']}-*.png"))]
