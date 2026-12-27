@@ -58,8 +58,3 @@ Muốn tự vá thì tải file `.bps` ở [Releases](../../releases) và dùng 
 - **Báo lỗi:** [mở một báo cáo](../../issues/new/choose), kèm ảnh chụp và nơi đang đứng.
 - **Sửa câu dịch:** bản dịch nằm trong [`translations/`](translations).
 - **Tự build:** xem [docs/BUILD.md](docs/BUILD.md).
-
-## Bàn giao & tiếp tục phát triển
-
-- [Tài liệu bàn giao cho Claude (27/12/2026): link GBA/3DS, tính năng xác nhận, tình trạng QA và yêu cầu truyền thông](docs/HANDOFF_CLAUDE_2026-12-27.md).
-- **Lưu ý 3DS:** release [3ds-qa1](https://github.com/ronvotri/emerald-arena-plus/releases/tag/3ds-qa1) vẫn là bản thử nghiệm; ghi chú phát hành cho biết mới thử trên giả lập, chưa kiểm tra máy thật.
