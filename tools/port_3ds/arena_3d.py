@@ -46,7 +46,7 @@ static bool SharpMake(SharpSurface *s, int width, int height)
 }
 
 /* The stage's surface is big: given back once no magnified stage is shown.
- * Called as a frame begins, when the GPU is done with the last one. */
+ * Called before a frame opens (deleting waits for the GPU by itself). */
 static void SharpIdle(bool stage)
 {
     if (stage || !sStageSharp.target) return;
@@ -156,8 +156,10 @@ static void BlitBands(C3D_RenderTarget *target, unsigned count, float parallax)
          (flat, "            if (!(y0 == 0 && y1 == 160 && scale == 1.5f\n"
                 "                  && StageSharpBlit(&sSurface, target, (CTR_GAME_WIDTH - 360) / 2, false)))\n"
                 "            {\n" + flat + "            }\n"))
-    edit("3ds_port/src/video/present.inc",
-         ("    ReportGpu();\n    /* A late clear wiped", "    ReportGpu();\n    SharpIdle(sStageZoomed);\n    /* A late clear wiped"))
+    # Before the frame opens: citro3d breaks (svcBreak) if a target is deleted inside one.
+    edit("3ds_port/src/3ds_video.c",
+         ("    if (!C3D_FrameBegin(C3D_FRAME_SYNCDRAW))\n",
+          "    SharpIdle(sStageZoomed);\n    if (!C3D_FrameBegin(C3D_FRAME_SYNCDRAW))\n"))
 
 
 if __name__ == "__main__":
