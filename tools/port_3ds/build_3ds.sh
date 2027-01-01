@@ -28,6 +28,7 @@ if [ -z "${KEEP_TREE:-}" ]; then
     python3 "$here/../arena_plus/extend_arena_moves.py" --workspace "$tree" --language "$lang"
     python3 "$here/arena_bottom_screen.py" --tree "$tree" --language "$lang"
   fi
+  if [ -n "${ARENA:-}" ]; then python3 "$here/arena_3d.py" --tree "$tree"; fi
 fi
 python3 "$here/variant_identity.py" --tree "$tree" --game $game --language "$lang"
 # "release": the program alone, without game data (what players download).
